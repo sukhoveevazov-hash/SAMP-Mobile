@@ -7,13 +7,13 @@ plugins {
 android {
     signingConfigs {
         debug {
-            storeFile file("../../keys/new.jks")
+            storeFile file("meredian.jks")
             storePassword "123123"
             keyAlias "key0"
             keyPassword "123123"
         }
         release {
-            storeFile file("../../keys/new.jks")
+            storeFile file("meredian.jks")
             storePassword "123123"
             keyAlias "key0"
             keyPassword "123123"
@@ -67,13 +67,7 @@ android {
         }
         release {
             firebaseCrashlytics {
-                // Enable processing and uploading of native symbols to Firebase servers.
-                // By default, this is disabled to improve build speeds.
-                // This flag must be enabled to see properly-symbolicated native
-                // stack traces in the Crashlytics dashboard.
-                nativeSymbolUploadEnabled true
-                strippedNativeLibsDir 'build/intermediates/stripped_native_libs/release/out/lib'
-                unstrippedNativeLibsDir 'build/intermediates/merged_native_libs/release/out/lib'
+                nativeSymbolUploadEnabled false
             }
             debuggable false
             jniDebuggable false
@@ -91,8 +85,6 @@ android {
     }
     lintOptions {
         checkReleaseBuilds false
-        // Or, if you prefer, you can continue to check for errors in release builds,
-        // but continue the build even when errors are found:
         abortOnError false
     }
     buildFeatures {
